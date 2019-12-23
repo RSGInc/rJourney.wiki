@@ -11,7 +11,7 @@ Text files are expected to be space-delimited and in the exact column-order spec
 Household data is read in the following column order. Data types are all integers, with `1` for True and `0` for False.
 1. Household ID: household identification number
 2. HH tract: 2010 residence Census tract Federal Information Processing Standard (FIPS) code
-3. NUMA ID: Reidence zone number
+3. NUMA ID: Residence zone number
 4. Size: number of persons in the household
 5. Workers: number of employed persons in the household
 6. Non-workers: number of nonemployed adults (age 18+) in the household
