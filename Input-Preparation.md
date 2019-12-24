@@ -1,7 +1,7 @@
 The three main inputs are the following:
   - Synthesized population text file representing households
   - Land-use text file containing estimates of population, employment, and other key variables at the zone level
-  - Zone-to-zone matrices (skims) in either text or OMX format containing travel times, costs, and other origin-destination (O-D) variables for auto, bus, rail, and air modes
+  - Zone-to-zone matrices (skims) in either text or [OMX format](https://github.com/osPlanning/omx) containing travel times, costs, and other origin-destination (O-D) variables for auto, bus, rail, and air modes
 
 Model coefficients are also provided in a set of .F12 text files. These files are used to calibrate each model step and should not be modified unless new data calls for re-estimation of the models.
 
