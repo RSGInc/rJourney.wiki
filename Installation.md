@@ -6,7 +6,7 @@ rJourney is a compiled Delphi (Pascal) program that runs on Windows 64-bit archi
 Memory and disk space requirements depend on the size of the input data. The FHWA configuration requires at least 10GB of free disc space and 4GB of memory to run.
 
 ### Install and run the FHWA example
-  - Select [Clone or Download](https://github.com/RSGInc/rJourney) and then Download Zip
+  - Download a [zipped version of the repository](https://github.com/RSGInc/rJourney/archive/master.zip)
   - Download the [large inputs file](https://github.com/RSGInc/rJourney_resources/raw/master/inputs.zip)
   - Download and install [hdf5-1.8.19-Std-win10_64-vs2015.zip](https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8/hdf5-1.8.19/bin/windows/hdf5-1.8.19-Std-win10_64-vs2015.zip)
   - Optional: Download the [text versions](https://github.com/RSGInc/rJourney_resources/raw/master/text_inputs.zip) of the input matrices (default is OMX)
