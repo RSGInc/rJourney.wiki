@@ -11,7 +11,6 @@ Memory and disk space requirements depend on the size of the input data. The FHW
   - Download and install [hdf5-1.8.19-Std-win10_64-vs2015.zip](https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8/hdf5-1.8.19/bin/windows/hdf5-1.8.19-Std-win10_64-vs2015.zip)
   - Optional: Download the [text versions](https://github.com/RSGInc/rJourney_resources/raw/master/text_inputs.zip) of the input matrices (default is OMX)
   - Optional: Download the [500-zone sample household file](https://github.com/RSGInc/rJourney_resources/blob/master/azure_inputs/us_synpop_hh3_500_zone_sample.dat) for faster runtime
-Run rJourney
   - Unzip the inputs into the project folder, and create a new empty directory named 'outputs'
   - Open Command Prompt in the project folder
   - run `rJourney_1_4.exe .\rJourney_example_config.txt`
