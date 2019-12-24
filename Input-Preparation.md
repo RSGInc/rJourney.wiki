@@ -63,7 +63,7 @@ Census tract-level population and employment data. All data types are read as fl
 Zone-to-zone matrices may be in either text (space-separated) or OMX format. Input values are read as [unsigned (non-negative) integers](https://wiki.freepascal.org/Word), with a maximum of 65,534 for all values.
 
 ### Text
-Use three separate files for road, rail, and air. The files columns are expected to be in the following order:
+Use three separate files for road, rail, and air. The files' columns are expected to be in the following order:
 
 #### Road
 1. Origin: NUMA ID of origin zone
