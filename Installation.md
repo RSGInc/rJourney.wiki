@@ -14,7 +14,7 @@ Memory and disk space requirements depend on the size of the input data. The FHW
 Run rJourney
   - Unzip the inputs into the project folder, and create a new empty directory named 'outputs'
   - Open Command Prompt in the project folder
-  - run rJourney_1_4.exe .\rJourney_example_config.txt
+  - run `rJourney_1_4.exe .\rJourney_example_config.txt`
 
 
 ### Optional: Build rJourney from source
