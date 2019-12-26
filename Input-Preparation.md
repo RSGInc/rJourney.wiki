@@ -1,7 +1,7 @@
 The three main inputs are the following:
-  - Synthesized population text file representing households
-  - Land-use text file containing estimates of population, employment, and other key variables at the zone level
-  - Zone-to-zone matrices (skims) in either text or [OMX format](https://github.com/osPlanning/omx) containing travel times, costs, and other origin-destination (O-D) variables for auto, bus, rail, and air modes
+  1. Synthesized population text file representing households
+  2. Land-use text file containing estimates of population, employment, and other key variables at the zone level
+  3. Zone-to-zone matrices (skims) in either text or [OMX format](https://github.com/osPlanning/omx) containing travel times, costs, and other origin-destination (O-D) variables for auto, bus, rail, and air modes
 
 Model coefficients are also provided in a set of .F12 text files. These files are used to calibrate each model step and should not be modified unless new data calls for re-estimation of the models.
 
@@ -62,75 +62,46 @@ Census tract-level population and employment data. All data types are read as fl
 ## Skims
 Zone-to-zone matrices may be in either text (space-separated) or OMX format. Input values are read as [unsigned (non-negative) integers](https://wiki.freepascal.org/Word), with a maximum of 65,534 for all values.
 
-### Text
-Use three separate files for road, rail, and air. The files' columns are expected to be in the following order:
+For text skims, use three separate files for road, rail, and air. Like [households](https://github.com/RSGInc/rJourney/wiki/Input-Preparation#households) and [land use](https://github.com/RSGInc/rJourney/wiki/Input-Preparation#land-use), the files' columns are expected to be in precise order. OMX skims may either be combined in a single file, or kept in separate road, rail, and air files. Matrix row numbers correspond to the origin zone NUMA number, and matrix columns correspond to the destination zone NUMA number. rJourney expects table names to match exactly (table names are case-sensitive).
 
-#### Road
-1. Origin: NUMA ID of origin zone
-2. Destination: NUMA ID of destination zone
-3. Car time: travel time by car in minutes (0 indicates no road connection)
-4. Car distance: distance in miles
-5. Car toll: in cents
-6. Bus time: travel time by bus in minutes
-7. Bus far: in dollars
+### Road
+|**Text column position**|**OMX table name**|**Description**|
+|------------------------|------------------|---------------|
+| 1                      | [row index]      | NUMA ID of origin zone |
+| 2                      | [col index]      | NUMA ID of destination zone |
+| 3                      | `carTime`        | Travel time by car in minutes (0 indicates no road connection) |
+| 4                      | `carDist`        | Distance by car in miles |
+| 5                      | `carToll`        | Car toll cost in cents |
+| 6                      | `busTime`        | Travel time by bus in minutes |
+| 7                      | `busFare`        | Bus fare cost in dollars |
 
-#### Rail
-1. Origin: NUMA ID of origin zone
-2. Destination: NUMA ID of destination zone
-3. Rail time: travel time by rail in minutes, including stops
-4. Rail transfers: trail transfers times 100
-5. Rail frequency: departures per week
-6. Rail economy fare: economy fare in dollars
-7. Rail business fare: business fare in dollars
-8. Access/egress distance: miles from NUMA to station, maximum is 50
-9. Origin station ID: ID number of origin station
-10. Destination station ID: ID number of dest station
-
-#### Air
-1. Origin: NUMA ID of origin zone
-2. Destination: NUMA ID of destination zone
-3. Time: in-air flight time, 0 indicates no air connection
-4. Air transfers: average airport pair transfers times 100
-5. Direct frequency: departures per week for direct flights between zones
-6. One-stop frequency: departures per week with one stop
-7. Two-stop frequency: departures per week with two stops
-8. On-time percentage: percentage of flights arriving within 30 minutes of scheduled time
-9. Economy fare: in dollars
-10. Business fare: in dollars
-11. Access/egress distance: miles from NUMA to airport
-12. Origin ID: ID number for origin airport
-13. Destination ID: ID number for dest airport
-
-### OMX
-
-OMX skims may either be combined in a single file, or kept in separate road, rail, and air files. Matrix row numbers correspond to the origin zone NUMA number, and matrix columns correspond to the destination zone NUMA number. rJourney expects the following table names corresponding to the above columns (table names are case-sensitive).
-
-#### Road
-  - `carTime`
-  - `carDist`
-  - `carToll`
-  - `busTime`
-  - `busFare`
-
-#### Rail
-  - `railTime`
-  - `railXfer`
-  - `railFreq`
-  - `railEconFare`
-  - `railBusiFare`
-  - `railAcEgDist`
-  - `railOrigStation`
-  - `railDestStation`
+### Rail
+|**Text column position**|**OMX table name**|**Description**|
+|------------------------|------------------|---------------|
+| 1                      | [row index]      | NUMA ID of origin zone |
+| 2                      | [col index]      | NUMA ID of destination zone |
+| 3                      | `railTime`       | Travel time by rail in minutes, including stops |
+| 4                      | `railXfer`       | Rail transfers times 100 |
+| 5                      | `railFreq`       | Departures per week |
+| 6                      | `railEconFare`   | Economy fare in dollars |
+| 7                      | `railBusiFare`   | Business fare in dollars |
+| 8                      | `railAcEgDist`   | Access/egress distance: miles from NUMA to station, maximum is 50 |
+| 9                      | `railOrigStation`| ID number of origin station |
+| 10                     | `railDestStation`| ID number of destination station |
 
 #### Air
-  - `airTime`
-  - `airXfer`
-  - `airFreqDirect`
-  - `airFreq1Stop`
-  - `airFreq2Stop`
-  - `airReli30`
-  - `airEconFare`
-  - `airBusiFare`
-  - `airAcEgDist`
-  - `airOrigAirport`
-  - `airDestAirport`
+|**Text column position**|**OMX table name**|**Description**|
+|------------------------|------------------|---------------|
+| 1                      | [row index]      | NUMA ID of origin zone |
+| 2                      | [col index]      | NUMA ID of destination zone |
+| 3                      | `airTime`        | In-air flight time, 0 indicates no air connection |
+| 4                      | `airXfer`        | Average airport pair transfers times 100 |
+| 5                      | `airFreqDirect`  | Direct frequency: departures per week for direct flights between zones |
+| 6                      | `airFreq1Stop`   | One-stop frequency: departures per week with one stop |
+| 7                      | `airFreq2Stop`   | Two-stop frequency: departures per week with two stops |
+| 8                      | `airReli30`      | On-time percentage: percentage of flights arriving within 30 minutes of scheduled time |
+| 9                      | `airEconFare`    | Economy fare in dollars |
+| 10                     | `airBusiFare`    | Business fare in dollars |
+| 11                     | `airAcEgDist`    | Access/egress distance: miles from NUMA to airport |
+| 12                     | `airOrigAirport` | ID number for origin airport |
+| 13                     | `airDestAirport` | ID number for dest airport |
