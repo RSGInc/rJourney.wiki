@@ -1,6 +1,5 @@
 rJourney is a compiled Delphi (Pascal) program that runs on Windows 64-bit architecture. It requires the following environment setup to properly run:
   - A [pre-compiled executible](https://github.com/RSGInc/rJourney/blob/master/rJourney_1_4.exe) of rJourney
-  - An installation of the [HDF5-1.8.19](https://www.hdfgroup.org/2017/06/release-hdf5-1-8-19-newsletter-155) library. (Be sure the DLL is available on your system path: e.g. `path=C:\Program Files\HDF_Group\HDF5\1.8.19\bin\;%PATH%`)
   - Enough memory and disc space to run the model
 
 Memory and disk space requirements depend on the size of the input data. The FHWA configuration requires at least 10GB of free disc space and 4GB of memory to run.
