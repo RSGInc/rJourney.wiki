@@ -71,7 +71,7 @@ For text skims, use three separate files for road, rail, and air. Like [househol
 | 2                      | [col index]      | NUMA ID of destination zone |
 | 3                      | `carTime`        | Travel time by car in minutes (0 indicates no road connection) |
 | 4                      | `carDist`        | Distance by car in miles |
-| 5                      | `carToll`        | Car toll cost in cents |
+| 5                      | `carToll`        | Car toll cost in dollars |
 | 6                      | `busTime`        | Travel time by bus in minutes |
 | 7                      | `busFare`        | Bus fare cost in dollars |
 
